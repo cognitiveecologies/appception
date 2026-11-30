@@ -2,10 +2,10 @@
 
 Appception assembles answers to application questions (residencies, grants, jobs) from
 writing you have already done. You keep a library of past statements, proposals and
-answers. For a new prompt, Claude selects, cuts and reorders passages from that library.
-It may add a sentence or two to state a thesis or bridge a seam, never new facts. Where
-the library has nothing to say, it tells you so and interviews you instead of inventing
-something.
+answers. For a new prompt, it selects, cuts and reorders passages from that library,
+colours each one by the document it came from, and may add a sentence or two to state a
+thesis or bridge a seam, never new facts. Where the library has nothing to say, it tells
+you so and interviews you instead of inventing something.
 
 ![An assembled answer, coloured by source](docs/screenshots/answer.png)
 
@@ -37,11 +37,11 @@ something.
 
 ## How it works
 
-- **The model arranges; the app checks.** Claude returns structured segments (text,
+- **The model arranges; the app checks.** The model returns structured segments (text,
   source document, and whether it is verbatim, edited or new). The server verifies every
   "verbatim" claim against the source body and downgrades any that don't match, so the
   colours and the verbatim percentage can be trusted.
-- **Project scoping.** When an application is tied to a project, Claude sees the whole
+- **Project scoping.** When an application is tied to a project, the model sees the whole
   library but is told to prefer that project's writing (and its earlier versions), and to
   use other projects only for general material such as background or teaching.
 - **Interviews become library.** Answers to the interview are stored like any other
@@ -51,8 +51,8 @@ something.
   describes how you write. None ships with the app. `skills/example-voice/SKILL.md` is a
   template explaining how to write your own from your past applications; copy it to
   `skills/voice/SKILL.md` (gitignored) or point `APPCEPTION_VOICE_SKILL` at it.
-- **Claude runs through the Claude Code CLI** (`claude -p` with a JSON schema and no
-  tools), only when you click Generate. Nothing else leaves your machine.
+- **The model runs only when you click Generate**, with a JSON schema and no tools.
+  Nothing else leaves your machine (see [AI features](#ai-features)).
 
 Stack: Express and `node:sqlite` on the server, React and Vite in the browser, TypeScript
 throughout.
@@ -72,7 +72,7 @@ npm run dev       # web on port 5173, API on port 4478
 `API_PORT` and `WEB_PORT` change the dev ports. Data lives in `./data` (gitignored);
 set `APPCEPTION_DATA` to keep it elsewhere. `npm run seed` only runs on an empty library.
 
-## Claude
+## AI features
 
 Generating, importing, splitting questions and interviews call the
 [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI. You need either:
@@ -82,7 +82,7 @@ Generating, importing, splitting questions and interviews call the
 
 Appception looks for `claude` on `PATH` and in the usual install locations. If it isn't
 found, set `CLAUDE_BIN` to its full path. `CLAUDE_MODEL` picks a model. Browsing the
-library and the seeded answer work without Claude.
+library and the seeded answer work without it.
 
 ## Tests
 
@@ -93,7 +93,7 @@ npm test
 
 The tests cover verbatim verification, question splitting, application import, joint
 prompts, project lineage, the new-text cap and the interview prompt. They don't call
-Claude.
+an AI model.
 
 ## License
 
